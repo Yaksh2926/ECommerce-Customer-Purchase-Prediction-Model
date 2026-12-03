@@ -2,7 +2,7 @@
 
 An end-to-end Machine Learning application that predicts whether an e-commerce customer is likely to make a purchase during a website session.
 
-Built using **Python, Scikit-learn and Streamlit**, ShopSmart combines customer behaviour analysis, predictive modelling and an interactive dashboard.
+Built with **Python, Scikit-learn and Streamlit**, ShopSmart combines customer behaviour analysis, predictive modelling and an interactive dashboard.
 
 ---
 
@@ -10,24 +10,25 @@ Built using **Python, Scikit-learn and Streamlit**, ShopSmart combines customer 
 
 ShopSmart uses customer demographics, browsing activity, shopping cart information and previous purchase history to estimate the probability of a purchase.
 
-The application uses a trained Logistic Regression classification model to generate purchase probabilities and classify customers into two categories:
+The application uses a trained **Logistic Regression** classification model to generate purchase probabilities and classify customers into two categories:
 
 - **Purchase (1):** Customer is predicted to make a purchase.
 - **No Purchase (0):** Customer is predicted not to make a purchase.
 
-The application also provides model evaluation results and prediction history.
+The application also provides model evaluation results, visualizations and prediction history.
 
 ## ✨ Key Features
 
-- Interactive customer information form.
+- Interactive customer information form with 17 input features.
 - Machine Learning-based purchase prediction.
 - Purchase probability visualization using a gauge chart.
-- Configurable model decision threshold loaded from the saved model artifact.
-- Prediction history tracking.
+- Decision threshold loaded from the saved model artifact.
+- Prediction history tracking during the app session.
 - CSV export of prediction history.
 - Model performance dashboard.
 - Confusion matrix and classification report.
-- Project documentation page.
+- Dedicated project documentation page.
+
 ## 🖥️ Application Screenshots
 
 ### Prediction App
@@ -47,6 +48,7 @@ The application also provides model evaluation results and prediction history.
 
 ### Model Evaluation
 ![Model Evaluation](screenshots/model-evaluation.png)
+
 ## 🧠 Machine Learning Details
 
 | Component | Description |
@@ -63,8 +65,8 @@ The application also provides model evaluation results and prediction history.
 
 The project uses the following preprocessing techniques:
 
-- Median Imputation for missing numerical values.
-- Most Frequent Imputation for missing categorical values.
+- Median imputation for missing numerical values.
+- Most-frequent imputation for missing categorical values.
 - One-Hot Encoding for categorical variables.
 - StandardScaler for numerical feature scaling.
 - Scikit-learn preprocessing pipeline.
@@ -77,8 +79,8 @@ Performance on the held-out test dataset:
 |---|---:|
 | Accuracy | 67.10% |
 | Precision | 67.06% |
-| Recall | 96.76% |
-| F1 Score | 0.7922 |
+| Recall (Purchase class) | 96.76% |
+| F1 Score (Purchase class) | 0.7922 |
 | ROC-AUC | 0.7072 |
 
 ### Confusion Matrix
@@ -88,7 +90,7 @@ Performance on the held-out test dataset:
 | No Purchase | 88 | 616 |
 | Purchase | 42 | 1,254 |
 
-**Model observation:** The model identifies most actual purchasers but has a relatively low recall for non-purchasers. This indicates that there is room for improvement in distinguishing customers who will not purchase.
+**Model observation:** The model identifies most actual purchasers but has relatively low recall for non-purchasers. This indicates room for improvement in distinguishing customers who will not purchase.
 
 ## 🛠️ Technology Stack
 
@@ -101,34 +103,40 @@ Performance on the held-out test dataset:
 | Streamlit | Interactive web application |
 | Plotly | Interactive visualizations |
 | Joblib | Model serialization |
-| Matplotlib & Seaborn | Exploratory data analysis |
 | Jupyter Notebook | Model development and experimentation |
 
-## 📂 Project Structure
+## 📂 Repository Structure
 
 ```text
-ShopSmart/
+Customer-Purchase-Prediction-Model/
 │
 ├── app/
-│   └── 01_Prediction_App.py
+│   ├── ShopSmart.py
+│   └── pages/
+│       ├── About_Project.py
+│       └── Model_Performance.py
 │
-├── pages/
-│   ├── About_Project.py
-│   └── Model_Performance.py
+├── data/
+│   └── Ecommerce_Purchase_Prediction_DataSet.csv
 │
 ├── models/
 │   └── ecommerce_purchase_model.pkl
 │
-├── data/
-│
 ├── notebooks/
+│   └── customer_purchase_prediction.ipynb
 │
+├── screenshots/
+│   ├── about-project.png
+│   ├── model-evaluation.png
+│   ├── model-performance.png
+│   ├── prediction-app.png
+│   ├── prediction-history.png
+│   └── prediction-result.png
+│
+├── .gitignore
 ├── requirements.txt
-├── README.md
-└── .gitignore
+└── README.md
 ```
-
-*The structure above describes the intended project layout. Confirm file and folder names against the repository before running the commands below.*
 
 ## ⚙️ Installation and Setup
 
@@ -144,27 +152,36 @@ git clone https://github.com/Yaksh2926/Customer-Purchase-Prediction-Model.git
 cd Customer-Purchase-Prediction-Model
 ```
 
-### 3. Install dependencies
+### 3. (Recommended) Create and activate a virtual environment
+
+**Windows PowerShell:**
+
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+### 4. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Run the Streamlit application
+### 5. Run the Streamlit application
 
 ```bash
-streamlit run app/01_Prediction_App.py
+streamlit run app/ShopSmart.py
 ```
 
 The application will open in your browser.
 
-**Important:** The trained model artifact must be present at `models/ecommerce_purchase_model.pkl` for predictions to work.
+**Important:** The trained model artifact must be present at `models/ecommerce_purchase_model.pkl` for predictions to work. The app loads this artifact from the project root.
 
 ## 📊 Application Pages
 
-### 1. Prediction App
+### 1. ShopSmart Prediction App
 
-Enter customer details and receive a purchase probability, prediction result and visualization.
+Enter customer details and receive a purchase probability, prediction result and visualization. The app also provides prediction history and CSV export.
 
 ### 2. About Project
 
@@ -172,13 +189,13 @@ Explore the project overview, dataset, preprocessing methodology, workflow and t
 
 ### 3. Model Performance
 
-Review the evaluation metrics, confusion matrix, classification report and business interpretation.
+Review the evaluation metrics, confusion matrix, classification report and model interpretation.
 
 ## ⚠️ Limitations
 
 - The model produces estimates, not guaranteed purchase outcomes.
 - The model has relatively low recall for the No Purchase class.
-- Its predictions depend on the quality and distribution of the training data.
+- Predictions depend on the quality and distribution of the training data.
 - Model performance may change when applied to different customer populations.
 
 ## 🎯 Future Improvements
