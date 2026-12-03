@@ -49,6 +49,12 @@ The application also provides model evaluation results, visualizations and predi
 ### Model Evaluation
 ![Model Evaluation](screenshots/model-evaluation.png)
 
+## 📄 Project Report
+
+The detailed report covers the problem statement, dataset, exploratory data analysis, preprocessing, model development, evaluation, application workflow, limitations and future improvements.
+
+[**View / Download the ShopSmart Project Report (PDF)**](reports/ShopSmart_Project_Report.pdf)
+
 ## 🧠 Machine Learning Details
 
 | Component | Description |
@@ -108,7 +114,7 @@ Performance on the held-out test dataset:
 ## 📂 Repository Structure
 
 ```text
-Customer-Purchase-Prediction-Model/
+ECommerce-Customer-Purchase-Prediction-Model/
 │
 ├── app/
 │   ├── ShopSmart.py
@@ -124,6 +130,9 @@ Customer-Purchase-Prediction-Model/
 │
 ├── notebooks/
 │   └── customer_purchase_prediction.ipynb
+│
+├── reports/
+│   └── ShopSmart_Project_Report.pdf
 │
 ├── screenshots/
 │   ├── about-project.png
@@ -143,7 +152,7 @@ Customer-Purchase-Prediction-Model/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Yaksh2926/Customer-Purchase-Prediction-Model.git
+git clone https://github.com/Yaksh2926/ECommerce-Customer-Purchase-Prediction-Model.git
 ```
 
 ### 2. Navigate to the project directory
