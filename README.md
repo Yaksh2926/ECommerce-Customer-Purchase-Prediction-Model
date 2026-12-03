@@ -1,1 +1,181 @@
-# Customer-Purchase-Prediction-Model
+# 🛍️ ShopSmart – E-Commerce Customer Purchase Prediction
+
+An end-to-end Machine Learning application that predicts whether an e-commerce customer is likely to make a purchase during a website session.
+
+Built using **Python, Scikit-learn and Streamlit**, ShopSmart combines customer behaviour analysis, predictive modelling and an interactive dashboard.
+
+---
+
+## 📌 Project Overview
+
+ShopSmart uses customer demographics, browsing activity, shopping cart information and previous purchase history to estimate the probability of a purchase.
+
+The application uses a trained Logistic Regression classification model to generate purchase probabilities and classify customers into two categories:
+
+- **Purchase (1):** Customer is predicted to make a purchase.
+- **No Purchase (0):** Customer is predicted not to make a purchase.
+
+The application also provides model evaluation results and prediction history.
+
+## ✨ Key Features
+
+- Interactive customer information form.
+- Machine Learning-based purchase prediction.
+- Purchase probability visualization using a gauge chart.
+- Configurable model decision threshold loaded from the saved model artifact.
+- Prediction history tracking.
+- CSV export of prediction history.
+- Model performance dashboard.
+- Confusion matrix and classification report.
+- Project documentation page.
+
+## 🧠 Machine Learning Details
+
+| Component | Description |
+|---|---|
+| Learning Type | Supervised Learning |
+| Problem Type | Binary Classification |
+| Algorithm | Logistic Regression |
+| Input Features | 17 |
+| Dataset Records | 10,000 |
+| Train-Test Split | 80:20 |
+| Decision Threshold | 0.40 |
+
+### Data Preprocessing
+
+The project uses the following preprocessing techniques:
+
+- Median Imputation for missing numerical values.
+- Most Frequent Imputation for missing categorical values.
+- One-Hot Encoding for categorical variables.
+- StandardScaler for numerical feature scaling.
+- Scikit-learn preprocessing pipeline.
+
+### Model Evaluation
+
+Performance on the held-out test dataset:
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 67.10% |
+| Precision | 67.06% |
+| Recall | 96.76% |
+| F1 Score | 0.7922 |
+| ROC-AUC | 0.7072 |
+
+### Confusion Matrix
+
+| Actual / Predicted | No Purchase | Purchase |
+|---|---:|---:|
+| No Purchase | 88 | 616 |
+| Purchase | 42 | 1,254 |
+
+**Model observation:** The model identifies most actual purchasers but has a relatively low recall for non-purchasers. This indicates that there is room for improvement in distinguishing customers who will not purchase.
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Programming language |
+| Pandas | Data manipulation |
+| NumPy | Numerical operations |
+| Scikit-learn | Machine Learning and preprocessing |
+| Streamlit | Interactive web application |
+| Plotly | Interactive visualizations |
+| Joblib | Model serialization |
+| Matplotlib & Seaborn | Exploratory data analysis |
+| Jupyter Notebook | Model development and experimentation |
+
+## 📂 Project Structure
+
+```text
+ShopSmart/
+│
+├── app/
+│   └── 01_Prediction_App.py
+│
+├── pages/
+│   ├── About_Project.py
+│   └── Model_Performance.py
+│
+├── models/
+│   └── ecommerce_purchase_model.pkl
+│
+├── data/
+│
+├── notebooks/
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+*Update the paths above if your actual folder structure differs.*
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd ShopSmart
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run the Streamlit application
+
+```bash
+streamlit run app/01_Prediction_App.py
+```
+
+The application will open in your browser.
+
+**Important:** The trained model artifact must be present at `models/ecommerce_purchase_model.pkl` for predictions to work.
+
+## 📊 Application Pages
+
+### 1. Prediction App
+Enter customer details and receive a purchase probability, prediction result and visualization.
+
+### 2. About Project
+Explore the project overview, dataset, preprocessing methodology, workflow and technology stack.
+
+### 3. Model Performance
+Review the evaluation metrics, confusion matrix, classification report and business interpretation.
+
+## ⚠️ Limitations
+
+- The model produces estimates, not guaranteed purchase outcomes.
+- The model has relatively low recall for the No Purchase class.
+- Its predictions depend on the quality and distribution of the training data.
+- Model performance may change when applied to different customer populations.
+
+## 🎯 Future Improvements
+
+- Experiment with Random Forest, XGBoost and other classification algorithms.
+- Perform hyperparameter optimization.
+- Investigate class imbalance and alternative classification thresholds.
+- Improve non-purchaser identification.
+- Add customer segmentation and additional analytics.
+- Deploy the application for public access.
+
+## 👨‍💻 Project Information
+
+**Project:** ShopSmart – E-Commerce Customer Purchase Prediction  
+**Organization:** Sapphire IQ  
+**Domain:** Machine Learning / Data Analytics  
+**Application:** Streamlit
+
+---
+
+*Developed as a Machine Learning project for e-commerce customer purchase prediction.*
