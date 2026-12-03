@@ -28,7 +28,25 @@ The application also provides model evaluation results and prediction history.
 - Model performance dashboard.
 - Confusion matrix and classification report.
 - Project documentation page.
+## 🖥️ Application Screenshots
 
+### Prediction App
+![ShopSmart Prediction App](screenshots/prediction-app.png)
+
+### Purchase Prediction Result
+![Purchase Prediction Result](screenshots/prediction-result.png)
+
+### Prediction History
+![Prediction History](screenshots/prediction-history.png)
+
+### About Project
+![About Project](screenshots/about-project.png)
+
+### Model Performance
+![Model Performance](screenshots/model-performance.png)
+
+### Model Evaluation
+![Model Evaluation](screenshots/model-evaluation.png)
 ## 🧠 Machine Learning Details
 
 | Component | Description |
