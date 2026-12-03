@@ -110,20 +110,20 @@ ShopSmart/
 └── .gitignore
 ```
 
-*Update the paths above if your actual folder structure differs.*
+*The structure above describes the intended project layout. Confirm file and folder names against the repository before running the commands below.*
 
 ## ⚙️ Installation and Setup
 
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Yaksh2926/Customer-Purchase-Prediction-Model.git
 ```
 
 ### 2. Navigate to the project directory
 
 ```bash
-cd ShopSmart
+cd Customer-Purchase-Prediction-Model
 ```
 
 ### 3. Install dependencies
@@ -145,12 +145,15 @@ The application will open in your browser.
 ## 📊 Application Pages
 
 ### 1. Prediction App
+
 Enter customer details and receive a purchase probability, prediction result and visualization.
 
 ### 2. About Project
+
 Explore the project overview, dataset, preprocessing methodology, workflow and technology stack.
 
 ### 3. Model Performance
+
 Review the evaluation metrics, confusion matrix, classification report and business interpretation.
 
 ## ⚠️ Limitations
